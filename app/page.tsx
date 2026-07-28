@@ -85,7 +85,7 @@ export default function Home() {
               borderRadius: "10px",
             }}
           >
-            <label>Search Bar</label>
+            <label>Search Bar nice</label>
             <input
               placeholder="Search by title or author..."
               value={search}
