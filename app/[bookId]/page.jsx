@@ -3,7 +3,9 @@ export default async function BookDetails({ params }) {
   let book = null;
 
   try {
-    const res = await fetch(`https://gutendex.com/books?ids=${bookId}`);
+    const res = await fetch(`https://gutendex.com/books?ids=${bookId}`, {
+      cache: "no-store",
+    });
     const { results } = await res.json();
 
     book = results?.[0] ?? null;
@@ -22,8 +24,11 @@ export default async function BookDetails({ params }) {
   }
   const show = book.formats;
   const mega = Object.entries(show).find(([key]) => {
-   return  key.includes("text/html") || key.includes("text/plain")
-   || key.includes("text/pdf")
+    return (
+      key.includes("text/html") ||
+      key.includes("text/plain") ||
+      key.includes("text/pdf")
+    );
   });
   const readingUrl = mega?.[1];
 
@@ -73,18 +78,21 @@ export default async function BookDetails({ params }) {
 
       <div style={{ width: "100%", maxWidth: "800px", textAlign: "center" }}>
         <p style={{ marginBottom: "15px" }}>⬇️ Reading Viewport Below ⬇️</p>
-       {readingUrl? <iframe
-          src={readingUrl}
-          style={{
-            width: "100%",
-            height: "700px",
-            border: "1px solid #ddd",
-            borderRadius: "4px",
-            boxShadow: "0 0 15px rgba(0,0,0,0.05)",
-            background: "#fff",
-          }}
-        /> : <h2>Book not found</h2>}
-        
+        {readingUrl ? (
+          <iframe
+            src={readingUrl}
+            style={{
+              width: "100%",
+              height: "700px",
+              border: "1px solid #ddd",
+              borderRadius: "4px",
+              boxShadow: "0 0 15px rgba(0,0,0,0.05)",
+              background: "#fff",
+            }}
+          />
+        ) : (
+          <h2>Book not found</h2>
+        )}
       </div>
     </div>
   );
